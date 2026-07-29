@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marginalia — A Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Marginalia — editorial blog theme
+   Paper backdrop, Fraunces display serif, drop caps + pull quotes,
+   category-colored top rules on cards, monospace issue numbers.
+   ============================================================ */
+
+:root {
+  --paper: #EEF0EC;
+  --card: #FFFFFF;
+  --ink: #1A1B22;
+  --ink-soft: #565A66;
+  --ink-faint: #8A8E99;
+  --border: #DDE1DC;
+  --accent: #C43E2E;
+  --accent-soft: #F5DDD8;
+  --teal: #2C6B5E;
+  --teal-soft: #DCEAE6;
+  --gold: #B4842A;
+  --gold-soft: #F0E4CB;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(26,27,34,0.05), 0 8px 24px rgba(26,27,34,0.05);
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* ---------------- Topbar ---------------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(238,240,236,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.masthead-mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.masthead-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.topnav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  overflow-x: auto;
+}
+
+.topnav button {
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.topnav button:hover { background: rgba(26,27,34,0.05); color: var(--ink); }
+.topnav button.active { color: var(--accent); font-weight: 600; }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-box input {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  width: 190px;
+}
+.search-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------------- Buttons ---------------- */
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #000; }
+
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+.btn-ghost:hover { background: rgba(26,27,34,0.05); }
+
+.btn-block { width: 100%; }
+
+.btn-icon {
+  background: none; border: none; cursor: pointer;
+  font-size: 12.5px; color: var(--ink-soft); padding: 4px 8px; border-radius: 4px;
+}
+.btn-icon:hover { background: var(--paper); color: var(--accent); }
+
+/* ---------------- Page / views ---------------- */
+
+.page { max-width: 1120px; margin: 0 auto; padding: 0 32px 80px; }
+
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.25s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0);} }
+
+/* ---------------- Hero ---------------- */
+
+.hero { max-width: 680px; padding: 56px 0 28px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 12px 0 14px;
+}
+
+.hero-sub { color: var(--ink-soft); font-size: 16px; line-height: 1.5; margin: 0; }
+
+/* ---------------- Filter row / chips ---------------- */
+
+.filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.chip {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.result-count { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+
+/* ---------------- Post grid / cards ---------------- */
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.post-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--cat-color, var(--accent));
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.15s ease;
+}
+.post-card:hover { transform: translateY(-3px); }
+
+.post-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-issue {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.post-cat-tag {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cat-color, var(--accent));
+}
+
+.post-card h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.post-excerpt {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+
+.post-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--ink-faint);
+  padding: 60px 20px;
+  font-size: 14px;
+}
+
+/* ---------------- Post detail / article ---------------- */
+
+.back-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding: 24px 0 0;
+}
+.back-link:hover { color: var(--accent); }
+
+.article { max-width: 700px; margin: 0 auto; padding: 24px 0 40px; }
+
+.article-cat {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.article h1 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 10px 0 16px;
+}
+
+.article-byline {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-body p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #2A2C34;
+  margin: 0 0 22px;
+}
+
+.article-body p.first::first-letter {
+  font-family: var(--font-display);
+  font-size: 62px;
+  font-weight: 600;
+  float: left;
+  line-height: 0.85;
+  padding: 6px 8px 0 0;
+  color: var(--accent);
+}
+
+.pull-quote {
+  position: relative;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--ink);
+  padding: 6px 0 6px 30px;
+  margin: 32px 0;
+  border-left: 3px solid var(--accent);
+}
+
+/* ---------------- Comments ---------------- */
+
+.comments-section { max-width: 700px; margin: 0 auto; padding-top: 8px; }
+
+.comments-heading {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.comment-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 22px; }
+
+.comment {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.comment-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.comment-author { font-weight: 700; font-size: 13.5px; }
+.comment-date { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); }
+.comment-text { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+
+.comment-form { display: flex; flex-direction: column; gap: 10px; }
+.comment-form textarea {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  resize: vertical;
+}
+.comment-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.comment-form .btn { align-self: flex-end; }
+
+.comment-login-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Auth ---------------- */
+
+#view-auth { display: none; padding-top: 48px; }
+#view-auth.active { display: flex; justify-content: center; }
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 8px 28px 28px;
+}
+
+.auth-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+
+.auth-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 16px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.auth-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.auth-form input {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+.auth-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.auth-hint {
+  font-size: 12px;
+  color: var(--ink-faint);
+  text-align: center;
+  margin: 4px 0 0;
+}
+
+.form-error { color: var(--accent); font-size: 13px; min-height: 16px; margin: 0; }
+
+/* ---------------- Admin ---------------- */
+
+.view-header { margin-bottom: 24px; }
+.view-header h1 { font-family: var(--font-display); font-size: 30px; font-weight: 600; margin: 0 0 4px; }
+.view-subtitle { color: var(--ink-soft); font-size: 14px; margin: 0; }
+
+.admin-tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+
+.admin-tab {
+  background: none; border: none; cursor: pointer;
+  padding: 10px 16px; font-size: 13.5px; font-weight: 600;
+  color: var(--ink-faint); border-bottom: 2px solid transparent;
+}
+.admin-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+
+.admin-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.admin-count { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.ledger-table { width: 100%; border-collapse: collapse; }
+.ledger-table th {
+  text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-faint); padding: 13px 18px; border-bottom: 1px solid var(--border);
+  background: #FAFAF8;
+}
+.ledger-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.ledger-table tbody tr:last-child td { border-bottom: none; }
+.ledger-table tbody tr:hover { background: #FCFCFB; }
+
+.tag-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.inline-form { display: flex; gap: 10px; margin-bottom: 16px; }
+.inline-form input {
+  font-family: var(--font-body); font-size: 14px; padding: 9px 12px;
+  border-radius: 7px; border: 1px solid var(--border); flex: 1; max-width: 280px;
+}
+
+/* ---------------- Modal ---------------- */
+
+.modal-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(26,27,34,0.45);
+  align-items: center; justify-content: center; z-index: 50;
+}
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  background: var(--card); border-radius: 12px; width: 560px; max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px); overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 22px; border-bottom: 1px solid var(--border);
+}
+.modal-header h3 { font-family: var(--font-display); margin: 0; font-size: 19px; }
+.modal-close { background: none; border: none; font-size: 20px; color: var(--ink-faint); cursor: pointer; }
+
+#post-form { padding: 20px 22px; }
+.form-row { display: flex; gap: 14px; margin-bottom: 14px; }
+.form-row label {
+  flex: 1; display: flex; flex-direction: column; gap: 6px;
+  font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+}
+.form-row input, .form-row select, .form-row textarea {
+  font-family: var(--font-body); font-size: 14px; padding: 9px 12px;
+  border-radius: 7px; border: 1px solid var(--border); resize: vertical;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+/* ---------------- Toast ---------------- */
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 500;
+  padding: 12px 20px; border-radius: 7px; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease; z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 860px) {
+  .post-grid { grid-template-columns: 1fr 1fr; }
+  .hero-title { font-size: 34px; }
+  .topbar-inner { flex-wrap: wrap; gap: 12px; }
+  .topnav { order: 3; width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .page { padding: 0 18px 60px; }
+  .post-grid { grid-template-columns: 1fr; }
+  .search-box input { width: 130px; }
+  .article h1 { font-size: 30px; }
+  .form-row { flex-direction: column; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="masthead" data-nav="home">
+      <span class="masthead-mark">M</span>
+      <span class="masthead-text">Marginalia</span>
+    </button>
+
+    <nav class="topnav" id="category-nav"></nav>
+
+    <div class="topbar-actions">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search articles…">
+      </div>
+      <button class="btn btn-ghost" id="nav-admin-btn" data-nav="admin" style="display:none;">Admin</button>
+      <button class="btn btn-ghost" id="nav-account-btn">Sign in</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <span class="eyebrow">Vol. 4 — Field Notes</span>
+      <h1 class="hero-title">Essays, dispatches &amp; ideas worth sitting with.</h1>
+      <p class="hero-sub">A small, independent blog on technology, design, culture, and the odd unclassifiable thought.</p>
+    </div>
+
+    <div class="filter-row">
+      <div class="chip-row" id="chip-row"></div>
+      <span class="result-count" id="result-count"></span>
+    </div>
+
+    <div class="post-grid" id="post-grid"></div>
+    <div class="empty-state" id="home-empty" style="display:none;">No articles match your search — try another term or category.</div>
+  </section>
+
+  <!-- ============ POST DETAIL ============ -->
+  <section class="view" id="view-post">
+    <button class="back-link" data-nav="home">&larr; Back to all articles</button>
+    <article class="article" id="article-content"></article>
+
+    <div class="comments-section">
+      <h3 class="comments-heading" id="comments-heading">Comments</h3>
+      <div class="comment-list" id="comment-list"></div>
+
+      <div id="comment-form-wrap">
+        <form id="comment-form" class="comment-form">
+          <textarea id="comment-text" placeholder="Add to the discussion…" rows="3" required></textarea>
+          <button type="submit" class="btn btn-primary">Post comment</button>
+        </form>
+      </div>
+      <div class="comment-login-prompt" id="comment-login-prompt" style="display:none;">
+        <span>Sign in to join the discussion.</span>
+        <button class="btn btn-ghost" data-nav="auth">Sign in</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUTH ============ -->
+  <section class="view" id="view-auth">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-authtab="login">Sign in</button>
+        <button class="auth-tab" data-authtab="signup">Create account</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label>Email<input type="email" id="login-email" required placeholder="admin@marginalia.blog"></label>
+        <label>Password<input type="password" id="login-password" required placeholder="••••••••"></label>
+        <p class="form-error" id="login-error"></p>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        <p class="auth-hint">Try the admin demo — <strong>admin@marginalia.blog</strong> / <strong>admin123</strong></p>
+      </form>
+
+      <form id="signup-form" class="auth-form" style="display:none;">
+        <label>Name<input type="text" id="signup-name" required placeholder="Your name"></label>
+        <label>Email<input type="email" id="signup-email" required placeholder="you@example.com"></label>
+        <label>Password<input type="password" id="signup-password" required placeholder="Choose a password"></label>
+        <p class="form-error" id="signup-error"></p>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section class="view" id="view-admin">
+    <header class="view-header">
+      <div>
+        <h1>Admin Panel</h1>
+        <p class="view-subtitle">Manage articles, categories, and reader comments.</p>
+      </div>
+    </header>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-admintab="posts">Articles</button>
+      <button class="admin-tab" data-admintab="categories">Categories</button>
+      <button class="admin-tab" data-admintab="comments">Comments</button>
+    </div>
+
+    <!-- Posts tab -->
+    <div class="admin-panel active" id="admin-posts">
+      <div class="admin-toolbar">
+        <span class="admin-count" id="admin-post-count"></span>
+        <button class="btn btn-primary" id="btn-new-post">+ New Article</button>
+      </div>
+      <div class="panel">
+        <table class="ledger-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Author</th><th>Date</th><th>Comments</th><th></th></tr></thead>
+          <tbody id="admin-posts-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Categories tab -->
+    <div class="admin-panel" id="admin-categories">
+      <form class="inline-form" id="category-form">
+        <input type="text" id="category-input" placeholder="New category name" required>
+        <button type="submit" class="btn btn-primary">Add category</button>
+      </form>
+      <div class="panel">
+        <table class="ledger-table">
+          <thead><tr><th>Category</th><th>Articles</th><th></th></tr></thead>
+          <tbody id="admin-categories-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Comments tab -->
+    <div class="admin-panel" id="admin-comments">
+      <div class="panel">
+        <table class="ledger-table">
+          <thead><tr><th>Comment</th><th>Author</th><th>On article</th><th>Date</th><th></th></tr></thead>
+          <tbody id="admin-comments-tbody"></tbody>
+        </table>
+        <div class="empty-state" id="admin-comments-empty" style="display:none;">No comments yet.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ POST EDITOR MODAL ============ -->
+<div class="modal-backdrop" id="post-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="post-modal-title">New Article</h3>
+      <button class="modal-close" data-close="post-modal">&times;</button>
+    </div>
+    <form id="post-form">
+      <input type="hidden" id="p-id">
+      <div class="form-row">
+        <label>Title<input type="text" id="p-title" required></label>
+      </div>
+      <div class="form-row">
+        <label>Category
+          <select id="p-category" required></select>
+        </label>
+        <label>Author<input type="text" id="p-author" required></label>
+      </div>
+      <div class="form-row">
+        <label>Excerpt<textarea id="p-excerpt" rows="2" required placeholder="One or two sentences for the article card"></textarea></label>
+      </div>
+      <div class="form-row">
+        <label>Content<textarea id="p-content" rows="8" required placeholder="Full article text. Leave a blank line between paragraphs."></textarea></label>
+      </div>
+      <div class="form-error" id="post-form-error"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="post-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Publish</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// Marginalia — frontend-only blog demo
+// All data lives in memory (mock "backend"). Refreshing the page
+// resets everything back to the seed data below.
+// ============================================================
+
+// ---------------- Seed data ----------------
+
+const CATEGORY_COLORS = {
+  Technology: "#2C6B5E",
+  Design: "#B4842A",
+  Culture: "#C43E2E",
+  Travel: "#3B6EA5",
+  Life: "#6B4E9E",
+};
+
+let categories = ["Technology", "Design", "Culture", "Travel", "Life"];
+
+let nextPostId = 7;
+let posts = [
+  {
+    id: 1, title: "The Quiet Case for Slower Software",
+    category: "Technology", author: "Naomi Ruiz", date: "2026-07-18",
+    excerpt: "Why the fastest app isn't always the one that respects your attention most.",
+    content: [
+      "There is a certain kind of software that announces itself. It loads instantly, animates constantly, and asks for your attention the moment it opens. We have, for a decade now, optimized almost entirely for this kind of speed.",
+      "But speed of load time is not the same as speed of understanding. A tool that opens in ten milliseconds and then confuses you for ten minutes has not, in any meaningful sense, saved you time.",
+      "PULLQUOTE:The best interfaces are the ones you stop noticing, not the ones that move the fastest.",
+      "Consider the difference between a fast car and a well-timed train. The car gets you there quickly, at the cost of constant small decisions. The train asks nothing of you until you arrive. Good software, I'd argue, behaves more like the train.",
+      "This isn't a call to make software slower for its own sake. It's a call to measure the right thing: not milliseconds to first paint, but minutes to genuine understanding.",
+    ],
+    comments: [
+      { id: 101, author: "Priya Shah", text: "This tracks with everything I've felt about note-taking apps lately. The fastest ones are often the ones I trust least.", date: "2026-07-19" },
+    ],
+  },
+  {
+    id: 2, title: "Notes on Designing With Restraint",
+    category: "Design", author: "Elliot Frame", date: "2026-07-15",
+    excerpt: "A short field guide to knowing when to stop adding.",
+    content: [
+      "Every designer eventually learns the same lesson twice: once when they add too little, and again — usually years later — when they add too much.",
+      "Restraint isn't the absence of decisions. It's the presence of very deliberate ones. A blank margin is a choice. A muted color is a choice. Silence, in a layout, is doing work.",
+      "PULLQUOTE:Restraint is not what's left after you run out of ideas — it's what remains after you've cut the good ones that don't serve the page.",
+      "The hardest edits are never the obvious ones. They're the elements you like personally but that the page doesn't need. Learning to spot the difference is, more or less, the whole craft.",
+    ],
+    comments: [],
+  },
+  {
+    id: 3, title: "Letters From a City That Doesn't Sleep, or Rush",
+    category: "Travel", author: "Mika Sato", date: "2026-07-10",
+    excerpt: "A week in Lisbon taught me that pace is a kind of architecture too.",
+    content: [
+      "Lisbon does not rush, and yet nothing there feels late. Dinner starts at nine and ends whenever it ends. Shops close for hours in the afternoon and nobody apologizes for it.",
+      "I kept waiting for the city to catch up to my sense of urgency. It never did. Instead, by the fourth day, my urgency had quietly disappeared instead, replaced by something closer to attention.",
+      "There's a version of productivity that has nothing to do with speed — it's just about being fully where you are. Lisbon, more than any guidebook, taught me that.",
+    ],
+    comments: [
+      { id: 102, author: "Tomás Neri", text: "Lisboa native here — you've captured the afternoon closures perfectly. Most visitors find them frustrating!", date: "2026-07-11" },
+      { id: 103, author: "Priya Shah", text: "Adding this to my travel list immediately.", date: "2026-07-12" },
+    ],
+  },
+  {
+    id: 4, title: "What We Lose When Everything Is Searchable",
+    category: "Culture", author: "Devon Achebe", date: "2026-07-05",
+    excerpt: "On memory, libraries, and the strange cost of never having to forget.",
+    content: [
+      "There was a time when finding something required knowing roughly where to look — a shelf, a drawer, a friend who might remember. That friction wasn't just an inconvenience; it was a kind of curriculum.",
+      "PULLQUOTE:A library you have to walk through teaches you things a search bar never will — namely, everything you weren't looking for.",
+      "Perfect search has given us perfect recall and, with it, a strange kind of forgetting: we no longer need to hold anything in mind, because it's always one query away. What we've traded is the accidental discovery that only happens when you're lost.",
+    ],
+    comments: [],
+  },
+  {
+    id: 5, title: "A Short Defense of Doing Nothing",
+    category: "Life", author: "Naomi Ruiz", date: "2026-06-29",
+    excerpt: "Boredom isn't a problem to solve. It might be the whole point.",
+    content: [
+      "Somewhere along the way, boredom became a symptom rather than a state. We treat it the way we treat a headache — something to medicate immediately, usually with a phone.",
+      "But boredom has always been the doorway to whatever comes next: a memory, an idea, a decision you'd been avoiding. Skip the doorway and you skip the room.",
+      "This isn't an argument against stimulation. It's an argument for leaving a little unfilled space in the day, on purpose, and resisting the urge to pave over it immediately.",
+    ],
+    comments: [],
+  },
+  {
+    id: 6, title: "The Architecture of a Good Explanation",
+    category: "Technology", author: "Elliot Frame", date: "2026-06-22",
+    excerpt: "Documentation is a design problem before it's a writing problem.",
+    content: [
+      "Most bad documentation isn't badly written. It's badly ordered. The words are fine; the sequence in which you meet them is the actual failure.",
+      "A good explanation behaves like a good staircase: each step is reachable from the one before it, and you never have to jump.",
+      "PULLQUOTE:If a reader has to hold three unexplained terms in their head to understand your fourth sentence, the problem isn't your vocabulary — it's your staircase.",
+      "Before rewriting a single sentence, try re-ordering the paragraphs. Half the time, that's the whole fix.",
+    ],
+    comments: [],
+  },
+];
+
+let users = [
+  { name: "Admin", email: "admin@marginalia.blog", password: "admin123", role: "admin" },
+  { name: "Priya Shah", email: "priya@example.com", password: "reader123", role: "reader" },
+];
+
+let currentUser = null;
+let currentPostId = null;
+let activeCategory = null;
+let searchQuery = "";
+let nextCommentId = 104;
+
+// ---------------- Utilities ----------------
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str ?? "";
+  return div.innerHTML;
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function formatDate(iso) {
+  return new Date(iso + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+
+function catColor(cat) {
+  return CATEGORY_COLORS[cat] || "#C43E2E";
+}
+
+function findPost(id) {
+  return posts.find((p) => p.id === Number(id));
+}
+
+// ---------------- Routing ----------------
+
+function navigate(view) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${view}`));
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  if (view === "home") renderHome();
+  if (view === "admin") renderAdmin();
+}
+
+document.querySelectorAll("[data-nav]").forEach((el) => {
+  el.addEventListener("click", () => navigate(el.dataset.nav));
+});
+
+// ---------------- Top nav: categories ----------------
+
+function renderCategoryNav() {
+  const nav = document.getElementById("category-nav");
+  nav.innerHTML = `<button data-navcat="" class="${activeCategory === null ? "active" : ""}">All</button>` +
+    categories.map((c) => `<button data-navcat="${escapeHtml(c)}" class="${activeCategory === c ? "active" : ""}">${escapeHtml(c)}</button>`).join("");
+  nav.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.navcat || null;
+      navigate("home");
+    });
+  });
+}
+
+// ---------------- Home / post grid ----------------
+
+function renderHome() {
+  renderCategoryNav();
+  const grid = document.getElementById("post-grid");
+  const chipRow = document.getElementById("chip-row");
+  const countEl = document.getElementById("result-count");
+
+  chipRow.innerHTML = categories.map((c) => `
+    <button class="chip ${activeCategory === c ? "active" : ""}" data-chip="${escapeHtml(c)}">${escapeHtml(c)}</button>
+  `).join("");
+  chipRow.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeCategory = activeCategory === chip.dataset.chip ? null : chip.dataset.chip;
+      navigate("home");
+    });
+  });
+
+  let filtered = posts.slice().sort((a, b) => b.date.localeCompare(a.date));
+  if (activeCategory) filtered = filtered.filter((p) => p.category === activeCategory);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter((p) => p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q));
+  }
+
+  countEl.textContent = `${filtered.length} article${filtered.length === 1 ? "" : "s"}`;
+  document.getElementById("home-empty").style.display = filtered.length ? "none" : "block";
+
+  grid.innerHTML = filtered.map((p) => `
+    <div class="post-card" style="--cat-color:${catColor(p.category)}" data-open="${p.id}">
+      <div class="post-card-top">
+        <span class="post-cat-tag">${escapeHtml(p.category)}</span>
+        <span class="post-issue">No. ${String(p.id).padStart(3, "0")}</span>
+      </div>
+      <h3>${escapeHtml(p.title)}</h3>
+      <p class="post-excerpt">${escapeHtml(p.excerpt)}</p>
+      <div class="post-meta">
+        <span>${escapeHtml(p.author)}</span>
+        <span>${formatDate(p.date)} · ${p.comments.length} comment${p.comments.length === 1 ? "" : "s"}</span>
+      </div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll("[data-open]").forEach((card) => {
+    card.addEventListener("click", () => openPost(card.dataset.open));
+  });
+}
+
+document.getElementById("search-input").addEventListener("input", debounce((e) => {
+  searchQuery = e.target.value.trim();
+  navigate("home");
+}, 200));
+
+function debounce(fn, ms) {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+}
+
+// ---------------- Post detail ----------------
+
+function openPost(id) {
+  currentPostId = Number(id);
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-post"));
+  window.scrollTo({ top: 0 });
+  renderPost();
+}
+
+function renderPost() {
+  const post = findPost(currentPostId);
+  if (!post) return;
+
+  const bodyHtml = post.content.map((block, i) => {
+    if (block.startsWith("PULLQUOTE:")) {
+      return `<blockquote class="pull-quote">${escapeHtml(block.replace("PULLQUOTE:", ""))}</blockquote>`;
+    }
+    return `<p class="${i === 0 ? "first" : ""}">${escapeHtml(block)}</p>`;
+  }).join("");
+
+  document.getElementById("article-content").innerHTML = `
+    <span class="article-cat" style="color:${catColor(post.category)}">${escapeHtml(post.category)}</span>
+    <h1>${escapeHtml(post.title)}</h1>
+    <div class="article-byline">
+      <span>${escapeHtml(post.author)}</span>
+      <span>·</span>
+      <span>${formatDate(post.date)}</span>
+      <span>·</span>
+      <span>${estimateReadTime(post.content)} min read</span>
+    </div>
+    <div class="article-body">${bodyHtml}</div>
+  `;
+
+  renderComments(post);
+}
+
+function estimateReadTime(paragraphs) {
+  const words = paragraphs.join(" ").split(/\s+/).length;
+  return Math.max(1, Math.round(words / 180));
+}
+
+function renderComments(post) {
+  document.getElementById("comments-heading").textContent = `Comments (${post.comments.length})`;
+  const list = document.getElementById("comment-list");
+  list.innerHTML = post.comments.length
+    ? post.comments.map((c) => `
+      <div class="comment">
+        <div class="comment-head">
+          <span class="comment-author">${escapeHtml(c.author)}</span>
+          <span class="comment-date">${formatDate(c.date)}</span>
+        </div>
+        <p class="comment-text">${escapeHtml(c.text)}</p>
+      </div>`).join("")
+    : `<p style="color:var(--ink-faint); font-size:14px;">No comments yet — be the first to weigh in.</p>`;
+
+  const formWrap = document.getElementById("comment-form-wrap");
+  const loginPrompt = document.getElementById("comment-login-prompt");
+  formWrap.style.display = currentUser ? "block" : "none";
+  loginPrompt.style.display = currentUser ? "none" : "flex";
+}
+
+document.getElementById("comment-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!currentUser) return;
+  const textarea = document.getElementById("comment-text");
+  const text = textarea.value.trim();
+  if (!text) return;
+  const post = findPost(currentPostId);
+  post.comments.push({ id: nextCommentId++, author: currentUser.name, text, date: new Date().toISOString().slice(0, 10) });
+  textarea.value = "";
+  renderComments(post);
+  renderHome(); // keep comment counts on cards in sync
+  toast("Comment posted");
+});
+
+// ---------------- Auth ----------------
+
+document.getElementById("nav-account-btn").addEventListener("click", () => {
+  if (currentUser) {
+    currentUser = null;
+    updateAuthUI();
+    navigate("home");
+    toast("Signed out");
+  } else {
+    navigate("auth");
+  }
+});
+
+document.querySelectorAll("[data-authtab]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll("[data-authtab]").forEach((t) => t.classList.toggle("active", t === tab));
+    document.getElementById("login-form").style.display = tab.dataset.authtab === "login" ? "flex" : "none";
+    document.getElementById("signup-form").style.display = tab.dataset.authtab === "signup" ? "flex" : "none";
+  });
+});
+
+document.getElementById("login-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = document.getElementById("login-email").value.trim().toLowerCase();
+  const password = document.getElementById("login-password").value;
+  const user = users.find((u) => u.email.toLowerCase() === email && u.password === password);
+  const errorEl = document.getElementById("login-error");
+  if (!user) {
+    errorEl.textContent = "No account matches that email and password.";
+    return;
+  }
+  errorEl.textContent = "";
+  currentUser = user;
+  updateAuthUI();
+  e.target.reset();
+  navigate("home");
+  toast(`Welcome back, ${user.name}`);
+});
+
+document.getElementById("signup-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("signup-name").value.trim();
+  const email = document.getElementById("signup-email").value.trim().toLowerCase();
+  const password = document.getElementById("signup-password").value;
+  const errorEl = document.getElementById("signup-error");
+
+  if (users.some((u) => u.email.toLowerCase() === email)) {
+    errorEl.textContent = "An account with that email already exists.";
+    return;
+  }
+  errorEl.textContent = "";
+  const user = { name, email, password, role: "reader" };
+  users.push(user);
+  currentUser = user;
+  updateAuthUI();
+  e.target.reset();
+  navigate("home");
+  toast(`Account created — welcome, ${name}`);
+});
+
+function updateAuthUI() {
+  const accountBtn = document.getElementById("nav-account-btn");
+  const adminBtn = document.getElementById("nav-admin-btn");
+  accountBtn.textContent = currentUser ? `Sign out (${currentUser.name})` : "Sign in";
+  adminBtn.style.display = currentUser && currentUser.role === "admin" ? "inline-block" : "none";
+  if (currentPostId) renderComments(findPost(currentPostId));
+}
+
+// ---------------- Admin: tabs ----------------
+
+document.querySelectorAll("[data-admintab]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll("[data-admintab]").forEach((t) => t.classList.toggle("active", t === tab));
+    document.querySelectorAll(".admin-panel").forEach((p) => p.classList.toggle("active", p.id === `admin-${tab.dataset.admintab}`));
+  });
+});
+
+function renderAdmin() {
+  if (!currentUser || currentUser.role !== "admin") {
+    navigate("auth");
+    toast("Admin access required");
+    return;
+  }
+  renderAdminPosts();
+  renderAdminCategories();
+  renderAdminComments();
+}
+
+// -- Posts management --
+
+function renderAdminPosts() {
+  document.getElementById("admin-post-count").textContent = `${posts.length} article${posts.length === 1 ? "" : "s"}`;
+  const tbody = document.getElementById("admin-posts-tbody");
+  tbody.innerHTML = posts.slice().sort((a, b) => b.date.localeCompare(a.date)).map((p) => `
+    <tr>
+      <td>${escapeHtml(p.title)}</td>
+      <td><span class="tag-pill">${escapeHtml(p.category)}</span></td>
+      <td>${escapeHtml(p.author)}</td>
+      <td>${formatDate(p.date)}</td>
+      <td>${p.comments.length}</td>
+      <td>
+        <button class="btn-icon" data-edit-post="${p.id}">Edit</button>
+        <button class="btn-icon" data-delete-post="${p.id}">Delete</button>
+      </td>
+    </tr>`).join("");
+
+  tbody.querySelectorAll("[data-edit-post]").forEach((b) => b.addEventListener("click", () => openPostModal(b.dataset.editPost)));
+  tbody.querySelectorAll("[data-delete-post]").forEach((b) => b.addEventListener("click", () => deletePost(b.dataset.deletePost)));
+}
+
+function populateCategorySelect() {
+  const sel = document.getElementById("p-category");
+  sel.innerHTML = categories.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+}
+
+document.getElementById("btn-new-post").addEventListener("click", () => openPostModal());
+
+function openPostModal(id) {
+  populateCategorySelect();
+  const form = document.getElementById("post-form");
+  form.reset();
+  document.getElementById("post-form-error").textContent = "";
+  document.getElementById("p-id").value = "";
+  document.getElementById("post-modal-title").textContent = "New Article";
+
+  if (id) {
+    const p = findPost(id);
+    if (p) {
+      document.getElementById("post-modal-title").textContent = "Edit Article";
+      document.getElementById("p-id").value = p.id;
+      document.getElementById("p-title").value = p.title;
+      document.getElementById("p-category").value = p.category;
+      document.getElementById("p-author").value = p.author;
+      document.getElementById("p-excerpt").value = p.excerpt;
+      document.getElementById("p-content").value = p.content.filter((b) => !b.startsWith("PULLQUOTE:")).join("\n\n");
+    }
+  }
+  document.getElementById("post-modal").classList.add("open");
+}
+
+document.getElementById("post-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const id = document.getElementById("p-id").value;
+  const title = document.getElementById("p-title").value.trim();
+  const category = document.getElementById("p-category").value;
+  const author = document.getElementById("p-author").value.trim();
+  const excerpt = document.getElementById("p-excerpt").value.trim();
+  const contentRaw = document.getElementById("p-content").value.trim();
+  const errorEl = document.getElementById("post-form-error");
+
+  if (!title || !category || !author || !excerpt || !contentRaw) {
+    errorEl.textContent = "Please fill in every field.";
+    return;
+  }
+  const content = contentRaw.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+
+  if (id) {
+    const p = findPost(id);
+    Object.assign(p, { title, category, author, excerpt, content });
+    toast("Article updated");
+  } else {
+    posts.push({
+      id: nextPostId++, title, category, author, excerpt, content,
+      date: new Date().toISOString().slice(0, 10), comments: [],
+    });
+    toast("Article published");
+  }
+  closeModal("post-modal");
+  renderAdminPosts();
+}
+
+);
+
+function deletePost(id) {
+  if (!confirm("Delete this article and its comments?")) return;
+  posts = posts.filter((p) => p.id !== Number(id));
+  renderAdminPosts();
+  renderAdminComments();
+  toast("Article deleted");
+}
+
+// -- Categories management --
+
+function renderAdminCategories() {
+  const tbody = document.getElementById("admin-categories-tbody");
+  tbody.innerHTML = categories.map((c) => {
+    const count = posts.filter((p) => p.category === c).length;
+    return `
+      <tr>
+        <td><span class="tag-pill">${escapeHtml(c)}</span></td>
+        <td>${count}</td>
+        <td>${count === 0 ? `<button class="btn-icon" data-delete-cat="${escapeHtml(c)}">Delete</button>` : `<span style="color:var(--ink-faint); font-size:12px;">in use</span>`}</td>
+      </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("[data-delete-cat]").forEach((b) => b.addEventListener("click", () => {
+    categories = categories.filter((c) => c !== b.dataset.deleteCat);
+    renderAdminCategories();
+    renderCategoryNav();
+    toast("Category removed");
+  }));
+}
+
+document.getElementById("category-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const input = document.getElementById("category-input");
+  const name = input.value.trim();
+  if (!name || categories.includes(name)) {
+    toast(categories.includes(name) ? "That category already exists" : "Enter a category name");
+    return;
+  }
+  categories.push(name);
+  if (!CATEGORY_COLORS[name]) {
+    const palette = ["#2C6B5E", "#B4842A", "#C43E2E", "#3B6EA5", "#6B4E9E", "#A05A2C"];
+    CATEGORY_COLORS[name] = palette[categories.length % palette.length];
+  }
+  input.value = "";
+  renderAdminCategories();
+  renderCategoryNav();
+  toast("Category added");
+});
+
+// -- Comments moderation --
+
+function renderAdminComments() {
+  const rows = [];
+  posts.forEach((p) => {
+    p.comments.forEach((c) => {
+      rows.push({ ...c, postTitle: p.title, postId: p.id });
+    });
+  });
+  rows.sort((a, b) => b.date.localeCompare(a.date));
+
+  document.getElementById("admin-comments-empty").style.display = rows.length ? "none" : "block";
+  document.getElementById("admin-comments-tbody").innerHTML = rows.map((c) => `
+    <tr>
+      <td>${escapeHtml(c.text)}</td>
+      <td>${escapeHtml(c.author)}</td>
+      <td>${escapeHtml(c.postTitle)}</td>
+      <td>${formatDate(c.date)}</td>
+      <td><button class="btn-icon" data-delete-comment="${c.postId}:${c.id}">Delete</button></td>
+    </tr>`).join("");
+
+  document.querySelectorAll("[data-delete-comment]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const [postId, commentId] = b.dataset.deleteComment.split(":").map(Number);
+      const post = findPost(postId);
+      post.comments = post.comments.filter((c) => c.id !== commentId);
+      renderAdminComments();
+      renderAdminPosts();
+      if (currentPostId === postId) renderComments(post);
+      toast("Comment removed");
+    });
+  });
+}
+
+// ---------------- Modal helpers ----------------
+
+document.querySelectorAll("[data-close]").forEach((btn) => {
+  btn.addEventListener("click", () => closeModal(btn.dataset.close));
+});
+document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); });
+});
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+// ---------------- Init ----------------
+
+renderCategoryNav();
+renderHome();
+updateAuthUI();
+
+</script>
+</body>
+</html>
